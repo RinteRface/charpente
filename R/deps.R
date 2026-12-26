@@ -245,12 +245,13 @@ create_custom_dependency <- function(name, version, entry_points, open = interac
     write_there(sprintf("#' @description This function attaches %s dependencies to the given tag", dep))
     write_there("#'")
     write_there("#' @param tag Element to attach the dependencies.")
+    write_there("#' @param ... Additional arguments passed to \\code{\\link[htmltools]{tagList}}.")
     write_there("#'")
     write_there("#' @importFrom utils packageVersion")
     write_there("#' @importFrom htmltools tagList htmlDependency")
     write_there("#' @export")
     # attach function
-    write_there(sprintf("add_%s_deps <- function(tag) {", dep))
+    write_there(sprintf("add_%s_deps <- function(tag, ...) {", dep))
 
     # htmlDependency content
     write_there(sprintf(" %s_deps <- htmlDependency(", dep))
@@ -264,7 +265,7 @@ create_custom_dependency <- function(name, version, entry_points, open = interac
     write_there(" )")
 
     # attach deps
-    write_there(sprintf(" tagList(tag, %s_deps)", dep))
+    write_there(sprintf(" tagList(tag, %s_deps, ...)", dep))
     # end function
     write_there("}")
     write_there("    ")
